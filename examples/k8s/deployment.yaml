@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aix-agent-starter
+  labels:
+    app.kubernetes.io/name: aix-agent-starter
+    aix.cloudverse.ai/workload-id: replace-with-aix-workload-id
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: aix-agent-starter
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: aix-agent-starter
+        aix.cloudverse.ai/workload-id: replace-with-aix-workload-id
+    spec:
+      containers:
+        - name: agent
+          image: aix-agent-starter:local
+          ports:
+            - containerPort: 8080
+          env:
+            - name: AIX_WORKLOAD_ID
+              value: replace-with-aix-workload-id
+            - name: AIX_GATEWAY_BASE_URL
+              value: https://aix.cloudverse.ai/v1
+            - name: AIX_CONTROL_PLANE_BASE_URL
+              value: https://aix.cloudverse.ai
+            - name: AIX_RUNTIME_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: aix-agent-starter-runtime
+                  key: AIX_RUNTIME_KEY
+
